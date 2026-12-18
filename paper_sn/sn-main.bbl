@@ -1,0 +1,480 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{29}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{{Joint Task Force}}{2020a}]{nist80053r5}
+\begin{botherref}
+\oauthor{\bsnm{{Joint Task Force}}}:
+Security and privacy controls for information systems and organizations.
+NIST Special Publication 800-53 Rev. 5 (updated 10 Dec 2020; release 5.2.0, Aug
+  2025),
+National Institute of Standards and Technology
+(2020).
+\doiurl{10.6028/NIST.SP.800-53r5}
+\end{botherref}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{{Joint Task Force}}{2020b}]{nist80053b}
+\begin{botherref}
+\oauthor{\bsnm{{Joint Task Force}}}:
+Control baselines for information systems and organizations.
+NIST Special Publication 800-53B,
+National Institute of Standards and Technology
+(2020).
+\doiurl{10.6028/NIST.SP.800-53B}
+\end{botherref}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Shahim et~al.}{2012}]{shahim2012}
+\begin{bchapter}
+\bauthor{\bsnm{Shahim}, \binits{A.}},
+\bauthor{\bsnm{Batenburg}, \binits{R.}},
+\bauthor{\bsnm{Vermunt}, \binits{G.}}:
+\bctitle{Governance, risk and compliance: A strategic alignment perspective
+  applied to two case studies}.
+In: \bbtitle{ICT Critical Infrastructures and Society (HCC10)}.
+\bsertitle{IFIP Advances in Information and Communication Technology},
+vol. \bseriesno{386}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2012}).
+\doiurl{10.1007/978-3-642-33332-3_19}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Spanaki and
+  Papazafeiropoulou}{2016}]{spanaki2016}
+\begin{barticle}
+\bauthor{\bsnm{Spanaki}, \binits{K.}},
+\bauthor{\bsnm{Papazafeiropoulou}, \binits{A.}}:
+\batitle{The implementation of governance, risk, and compliance {IS}: Adoption
+  lifecycle and enterprise value}.
+\bjtitle{Information Systems Management}
+\bvolume{33}(\bissue{4}),
+\bfpage{302}--\blpage{315}
+(\byear{2016})
+\doiurl{10.1080/10580530.2016.1220214}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Sadiq et~al.}{2007}]{sadiq2007}
+\begin{bchapter}
+\bauthor{\bsnm{Sadiq}, \binits{S.}},
+\bauthor{\bsnm{Governatori}, \binits{G.}},
+\bauthor{\bsnm{Namiri}, \binits{K.}}:
+\bctitle{Modeling control objectives for business process compliance}.
+In: \bbtitle{Business Process Management (BPM 2007)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{4714},
+pp. \bfpage{149}--\blpage{164}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2007}).
+\doiurl{10.1007/978-3-540-75183-0_12}
+\end{bchapter}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Elgammal et~al.}{2016}]{elgammal2016}
+\begin{barticle}
+\bauthor{\bsnm{Elgammal}, \binits{A.}},
+\bauthor{\bsnm{Turetken}, \binits{O.}},
+\bauthor{\bsnm{{van den Heuvel}}, \binits{W.-J.}},
+\bauthor{\bsnm{Papazoglou}, \binits{M.}}:
+\batitle{Formalizing and applying compliance patterns for business process
+  compliance}.
+\bjtitle{Software and Systems Modeling}
+\bvolume{15}(\bissue{1}),
+\bfpage{119}--\blpage{146}
+(\byear{2016})
+\doiurl{10.1007/s10270-014-0395-3}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Hashmi et~al.}{2018}]{hashmi2018}
+\begin{barticle}
+\bauthor{\bsnm{Hashmi}, \binits{M.}},
+\bauthor{\bsnm{Governatori}, \binits{G.}},
+\bauthor{\bsnm{Lam}, \binits{H.-P.}},
+\bauthor{\bsnm{Wynn}, \binits{M.T.}}:
+\batitle{Are we done with business process compliance: State of the art and
+  challenges ahead}.
+\bjtitle{Knowledge and Information Systems}
+\bvolume{57}(\bissue{1}),
+\bfpage{79}--\blpage{133}
+(\byear{2018})
+\doiurl{10.1007/s10115-017-1142-1}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Ly et~al.}{2015}]{ly2015}
+\begin{barticle}
+\bauthor{\bsnm{Ly}, \binits{L.T.}},
+\bauthor{\bsnm{Maggi}, \binits{F.M.}},
+\bauthor{\bsnm{Montali}, \binits{M.}},
+\bauthor{\bsnm{Rinderle-Ma}, \binits{S.}},
+\bauthor{\bsnm{{van der Aalst}}, \binits{W.M.P.}}:
+\batitle{Compliance monitoring in business processes: Functionalities,
+  application, and tool-support}.
+\bjtitle{Information Systems}
+\bvolume{54},
+\bfpage{209}--\blpage{234}
+(\byear{2015})
+\doiurl{10.1016/j.is.2015.02.007}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{L{\'o}pez and Hildebrandt}{2024}]{lopez2024}
+\begin{botherref}
+\oauthor{\bsnm{L{\'o}pez}, \binits{H.A.}},
+\oauthor{\bsnm{Hildebrandt}, \binits{T.T.}}:
+Three Decades of Formal Methods in Business Process Compliance: A Systematic
+  Literature Review.
+arXiv preprint arXiv:2410.10906
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Ferraiolo and Kuhn}{1992}]{ferraiolo1992}
+\begin{bchapter}
+\bauthor{\bsnm{Ferraiolo}, \binits{D.F.}},
+\bauthor{\bsnm{Kuhn}, \binits{D.R.}}:
+\bctitle{Role-based access controls}.
+In: \bbtitle{Proceedings of the 15th National Computer Security Conference},
+pp. \bfpage{554}--\blpage{563}
+(\byear{1992})
+\end{bchapter}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Sandhu et~al.}{1996}]{sandhu1996}
+\begin{barticle}
+\bauthor{\bsnm{Sandhu}, \binits{R.S.}},
+\bauthor{\bsnm{Coyne}, \binits{E.J.}},
+\bauthor{\bsnm{Feinstein}, \binits{H.L.}},
+\bauthor{\bsnm{Youman}, \binits{C.E.}}:
+\batitle{Role-based access control models}.
+\bjtitle{IEEE Computer}
+\bvolume{29}(\bissue{2}),
+\bfpage{38}--\blpage{47}
+(\byear{1996})
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Ferraiolo et~al.}{2001}]{ferraiolo2001}
+\begin{barticle}
+\bauthor{\bsnm{Ferraiolo}, \binits{D.F.}},
+\bauthor{\bsnm{Sandhu}, \binits{R.}},
+\bauthor{\bsnm{Gavrila}, \binits{S.}},
+\bauthor{\bsnm{Kuhn}, \binits{D.R.}},
+\bauthor{\bsnm{Chandramouli}, \binits{R.}}:
+\batitle{Proposed {NIST} standard for role-based access control}.
+\bjtitle{ACM Transactions on Information and System Security}
+\bvolume{4}(\bissue{3}),
+\bfpage{224}--\blpage{274}
+(\byear{2001})
+\doiurl{10.1145/501978.501980}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Li et~al.}{2007}]{li2007}
+\begin{barticle}
+\bauthor{\bsnm{Li}, \binits{N.}},
+\bauthor{\bsnm{Tripunitara}, \binits{M.V.}},
+\bauthor{\bsnm{Bizri}, \binits{Z.}}:
+\batitle{On mutually exclusive roles and separation-of-duty}.
+\bjtitle{ACM Transactions on Information and System Security}
+\bvolume{10}(\bissue{2}),
+\bfpage{5}
+(\byear{2007})
+\doiurl{10.1145/1237500.1237501}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Bertino et~al.}{1999}]{bertino1999}
+\begin{barticle}
+\bauthor{\bsnm{Bertino}, \binits{E.}},
+\bauthor{\bsnm{Ferrari}, \binits{E.}},
+\bauthor{\bsnm{Atluri}, \binits{V.}}:
+\batitle{The specification and enforcement of authorization constraints in
+  workflow management systems}.
+\bjtitle{ACM Transactions on Information and System Security}
+\bvolume{2}(\bissue{1}),
+\bfpage{65}--\blpage{104}
+(\byear{1999})
+\doiurl{10.1145/300830.300837}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Crampton}{2005}]{crampton2005}
+\begin{bchapter}
+\bauthor{\bsnm{Crampton}, \binits{J.}}:
+\bctitle{A reference monitor for workflow systems with constrained task
+  execution}.
+In: \bbtitle{Proceedings of the 10th ACM Symposium on Access Control Models and
+  Technologies (SACMAT '05)},
+pp. \bfpage{38}--\blpage{47}.
+\bpublisher{ACM},
+\blocation{New York}
+(\byear{2005}).
+\doiurl{10.1145/1063979.1063986}
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Wang and Li}{2010}]{wang2010}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{Q.}},
+\bauthor{\bsnm{Li}, \binits{N.}}:
+\batitle{Satisfiability and resiliency in workflow authorization systems}.
+\bjtitle{ACM Transactions on Information and System Security}
+\bvolume{13}(\bissue{4}),
+\bfpage{40}--\blpage{14035}
+(\byear{2010})
+\doiurl{10.1145/1880022.1880034}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Armando and Ponta}{2014}]{armando2014}
+\begin{barticle}
+\bauthor{\bsnm{Armando}, \binits{A.}},
+\bauthor{\bsnm{Ponta}, \binits{S.E.}}:
+\batitle{Model checking authorization requirements in business processes}.
+\bjtitle{Computers \& Security}
+\bvolume{40},
+\bfpage{1}--\blpage{22}
+(\byear{2014})
+\doiurl{10.1016/j.cose.2013.10.002}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{{National Institute of Standards and
+  Technology}}{2026}]{nistoscal}
+\begin{botherref}
+\oauthor{\bsnm{{National Institute of Standards and Technology}}}:
+Open Security Controls Assessment Language ({OSCAL}): Models.
+\url{https://csrc.nist.gov/projects/open-security-controls-assessment-language/models}.
+Accessed 18 Dec 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Iorga and Nguyen}{2025}]{iorga2025oscal}
+\begin{botherref}
+\oauthor{\bsnm{Iorga}, \binits{M.}},
+\oauthor{\bsnm{Nguyen}, \binits{M.}}:
+Charting the course for {NIST} {OSCAL}.
+NIST Cybersecurity White Paper (Initial Public Draft) CSWP 53 ipd,
+National Institute of Standards and Technology
+(2025).
+\doiurl{10.6028/NIST.CSWP.53.ipd}
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{{OSCAL Compass community}}{2026}]{trestle}
+\begin{botherref}
+\oauthor{\bsnm{{OSCAL Compass community}}}:
+compliance-trestle: an opinionated tooling platform for managing compliance as
+  code using {NIST} {OSCAL}.
+\url{https://github.com/oscal-compass/compliance-trestle}.
+Version 5.2.2
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Lamport}{2002}]{lamport2002}
+\begin{bbook}
+\bauthor{\bsnm{Lamport}, \binits{L.}}:
+\bbtitle{Specifying Systems: The {TLA+} Language and Tools for Hardware and
+  Software Engineers}.
+\bpublisher{Addison-Wesley},
+\blocation{Boston}
+(\byear{2002})
+\end{bbook}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Yu et~al.}{1999}]{yu1999}
+\begin{bchapter}
+\bauthor{\bsnm{Yu}, \binits{Y.}},
+\bauthor{\bsnm{Manolios}, \binits{P.}},
+\bauthor{\bsnm{Lamport}, \binits{L.}}:
+\bctitle{Model checking {TLA+} specifications}.
+In: \bbtitle{Correct Hardware Design and Verification Methods (CHARME '99)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{1703},
+pp. \bfpage{54}--\blpage{66}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{1999}).
+\doiurl{10.1007/3-540-48153-2_6}
+\end{bchapter}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Jia and Harman}{2011}]{jia2011}
+\begin{barticle}
+\bauthor{\bsnm{Jia}, \binits{Y.}},
+\bauthor{\bsnm{Harman}, \binits{M.}}:
+\batitle{An analysis and survey of the development of mutation testing}.
+\bjtitle{IEEE Transactions on Software Engineering}
+\bvolume{37}(\bissue{5}),
+\bfpage{649}--\blpage{678}
+(\byear{2011})
+\doiurl{10.1109/TSE.2010.62}
+\end{barticle}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Alfaadhel et~al.}{2023}]{alfaadhel2023}
+\begin{barticle}
+\bauthor{\bsnm{Alfaadhel}, \binits{A.}},
+\bauthor{\bsnm{Almomani}, \binits{I.}},
+\bauthor{\bsnm{Ahmed}, \binits{M.}}:
+\batitle{Risk-based cybersecurity compliance assessment system ({RC2AS})}.
+\bjtitle{Applied Sciences}
+\bvolume{13}(\bissue{10}),
+\bfpage{6145}
+(\byear{2023})
+\doiurl{10.3390/app13106145}
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Kellogg et~al.}{2020}]{kellogg2020}
+\begin{bchapter}
+\bauthor{\bsnm{Kellogg}, \binits{M.}},
+\bauthor{\bsnm{Sch{\"a}f}, \binits{M.}},
+\bauthor{\bsnm{Tasiran}, \binits{S.}},
+\bauthor{\bsnm{Ernst}, \binits{M.D.}}:
+\bctitle{Continuous compliance}.
+In: \bbtitle{Proceedings of the 35th IEEE/ACM International Conference on
+  Automated Software Engineering (ASE 2020)},
+pp. \bfpage{511}--\blpage{523}
+(\byear{2020}).
+\doiurl{10.1145/3324884.3416593}
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Muth and Margraf}{2026}]{muth2026}
+\begin{botherref}
+\oauthor{\bsnm{Muth}, \binits{L.}},
+\oauthor{\bsnm{Margraf}, \binits{M.}}:
+Reverse Engineering Compliance: A Dual-Graph Verification Framework for
+  Auditing Legacy {IT} Security Concepts.
+arXiv preprint arXiv:2607.08292
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Newcombe et~al.}{2015}]{newcombe2015}
+\begin{barticle}
+\bauthor{\bsnm{Newcombe}, \binits{C.}},
+\bauthor{\bsnm{Rath}, \binits{T.}},
+\bauthor{\bsnm{Zhang}, \binits{F.}},
+\bauthor{\bsnm{Munteanu}, \binits{B.}},
+\bauthor{\bsnm{Brooker}, \binits{M.}},
+\bauthor{\bsnm{Deardeuff}, \binits{M.}}:
+\batitle{How {Amazon} web services uses formal methods}.
+\bjtitle{Communications of the ACM}
+\bvolume{58}(\bissue{4}),
+\bfpage{66}--\blpage{73}
+(\byear{2015})
+\doiurl{10.1145/2699417}
+\end{barticle}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Cirstea et~al.}{2024}]{cirstea2024}
+\begin{bchapter}
+\bauthor{\bsnm{Cirstea}, \binits{H.}},
+\bauthor{\bsnm{Kuppe}, \binits{M.A.}},
+\bauthor{\bsnm{Loillier}, \binits{B.}},
+\bauthor{\bsnm{Merz}, \binits{S.}}:
+\bctitle{Validating traces of distributed programs against {TLA+}
+  specifications}.
+In: \bbtitle{Software Engineering and Formal Methods (SEFM 2024)}.
+\bsertitle{Lecture Notes in Computer Science},
+pp. \bfpage{126}--\blpage{143}.
+\bpublisher{Springer},
+\blocation{Cham}
+(\byear{2024}).
+\doiurl{10.1007/978-3-031-77382-2_8}
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{{National Institute of Standards and
+  Technology}}{2026}]{oscalcontent}
+\begin{botherref}
+\oauthor{\bsnm{{National Institute of Standards and Technology}}}:
+{OSCAL} content: {NIST} {SP} 800-53 Rev. 5 catalog and {SP} 800-53B baseline
+  profiles ({JSON}).
+\url{https://github.com/usnistgov/oscal-content}.
+Catalog version 5.2.0, retrieved 18 Dec 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

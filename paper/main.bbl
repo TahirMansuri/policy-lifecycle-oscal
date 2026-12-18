@@ -1,0 +1,222 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Joint Task Force}(2020{\natexlab{a}})]{nist80053r5}
+{Joint Task Force}.
+\newblock Security and privacy controls for information systems and
+  organizations.
+\newblock NIST Special Publication 800-53 Rev. 5 (updated 10 Dec 2020; release
+  5.2.0, Aug 2025), National Institute of Standards and Technology,
+  2020{\natexlab{a}}.
+
+\bibitem[{Joint Task Force}(2020{\natexlab{b}})]{nist80053b}
+{Joint Task Force}.
+\newblock Control baselines for information systems and organizations.
+\newblock NIST Special Publication 800-53B, National Institute of Standards and
+  Technology, 2020{\natexlab{b}}.
+
+\bibitem[Shahim et~al.(2012)Shahim, Batenburg, and Vermunt]{shahim2012}
+Abbas Shahim, Ronald Batenburg, and Geert Vermunt.
+\newblock Governance, risk and compliance: A strategic alignment perspective
+  applied to two case studies.
+\newblock In \emph{ICT Critical Infrastructures and Society (HCC10)}, volume
+  386 of \emph{IFIP Advances in Information and Communication Technology}.
+  Springer, 2012.
+\newblock \doi{10.1007/978-3-642-33332-3_19}.
+
+\bibitem[Spanaki and Papazafeiropoulou(2016)]{spanaki2016}
+Konstantina Spanaki and Anastasia Papazafeiropoulou.
+\newblock The implementation of governance, risk, and compliance {IS}: Adoption
+  lifecycle and enterprise value.
+\newblock \emph{Information Systems Management}, 33\penalty0 (4):\penalty0
+  302--315, 2016.
+\newblock \doi{10.1080/10580530.2016.1220214}.
+
+\bibitem[Sadiq et~al.(2007)Sadiq, Governatori, and Namiri]{sadiq2007}
+Shazia Sadiq, Guido Governatori, and Kioumars Namiri.
+\newblock Modeling control objectives for business process compliance.
+\newblock In \emph{Business Process Management (BPM 2007)}, volume 4714 of
+  \emph{Lecture Notes in Computer Science}, pages 149--164. Springer, 2007.
+\newblock \doi{10.1007/978-3-540-75183-0_12}.
+
+\bibitem[Elgammal et~al.(2016)Elgammal, Turetken, van~den Heuvel, and
+  Papazoglou]{elgammal2016}
+Amal Elgammal, Oktay Turetken, Willem-Jan van~den Heuvel, and Mike Papazoglou.
+\newblock Formalizing and applying compliance patterns for business process
+  compliance.
+\newblock \emph{Software and Systems Modeling}, 15\penalty0 (1):\penalty0
+  119--146, 2016.
+\newblock \doi{10.1007/s10270-014-0395-3}.
+
+\bibitem[Hashmi et~al.(2018)Hashmi, Governatori, Lam, and Wynn]{hashmi2018}
+Mustafa Hashmi, Guido Governatori, Ho-Pun Lam, and Moe~Thandar Wynn.
+\newblock Are we done with business process compliance: State of the art and
+  challenges ahead.
+\newblock \emph{Knowledge and Information Systems}, 57\penalty0 (1):\penalty0
+  79--133, 2018.
+\newblock \doi{10.1007/s10115-017-1142-1}.
+
+\bibitem[Ly et~al.(2015)Ly, Maggi, Montali, Rinderle-Ma, and van~der
+  Aalst]{ly2015}
+Linh~Thao Ly, Fabrizio~Maria Maggi, Marco Montali, Stefanie Rinderle-Ma, and
+  Wil M.~P. van~der Aalst.
+\newblock Compliance monitoring in business processes: Functionalities,
+  application, and tool-support.
+\newblock \emph{Information Systems}, 54:\penalty0 209--234, 2015.
+\newblock \doi{10.1016/j.is.2015.02.007}.
+
+\bibitem[L{\'o}pez and Hildebrandt(2024)]{lopez2024}
+Hugo~A. L{\'o}pez and Thomas~T. Hildebrandt.
+\newblock Three decades of formal methods in business process compliance: A
+  systematic literature review.
+\newblock arXiv preprint arXiv:2410.10906, 2024.
+
+\bibitem[Ferraiolo and Kuhn(1992)]{ferraiolo1992}
+David~F. Ferraiolo and D.~Richard Kuhn.
+\newblock Role-based access controls.
+\newblock In \emph{Proceedings of the 15th National Computer Security
+  Conference}, pages 554--563, 1992.
+
+\bibitem[Sandhu et~al.(1996)Sandhu, Coyne, Feinstein, and Youman]{sandhu1996}
+Ravi~S. Sandhu, Edward~J. Coyne, Hal~L. Feinstein, and Charles~E. Youman.
+\newblock Role-based access control models.
+\newblock \emph{IEEE Computer}, 29\penalty0 (2):\penalty0 38--47, 1996.
+
+\bibitem[Ferraiolo et~al.(2001)Ferraiolo, Sandhu, Gavrila, Kuhn, and
+  Chandramouli]{ferraiolo2001}
+David~F. Ferraiolo, Ravi Sandhu, Serban Gavrila, D.~Richard Kuhn, and Ramaswamy
+  Chandramouli.
+\newblock Proposed {NIST} standard for role-based access control.
+\newblock \emph{ACM Transactions on Information and System Security},
+  4\penalty0 (3):\penalty0 224--274, 2001.
+\newblock \doi{10.1145/501978.501980}.
+
+\bibitem[Li et~al.(2007)Li, Tripunitara, and Bizri]{li2007}
+Ninghui Li, Mahesh~V. Tripunitara, and Ziad Bizri.
+\newblock On mutually exclusive roles and separation-of-duty.
+\newblock \emph{ACM Transactions on Information and System Security},
+  10\penalty0 (2):\penalty0 5, 2007.
+\newblock \doi{10.1145/1237500.1237501}.
+
+\bibitem[Bertino et~al.(1999)Bertino, Ferrari, and Atluri]{bertino1999}
+Elisa Bertino, Elena Ferrari, and Vijay Atluri.
+\newblock The specification and enforcement of authorization constraints in
+  workflow management systems.
+\newblock \emph{ACM Transactions on Information and System Security},
+  2\penalty0 (1):\penalty0 65--104, 1999.
+\newblock \doi{10.1145/300830.300837}.
+
+\bibitem[Crampton(2005)]{crampton2005}
+Jason Crampton.
+\newblock A reference monitor for workflow systems with constrained task
+  execution.
+\newblock In \emph{Proceedings of the 10th ACM Symposium on Access Control
+  Models and Technologies (SACMAT '05)}, pages 38--47. ACM, 2005.
+\newblock \doi{10.1145/1063979.1063986}.
+
+\bibitem[Wang and Li(2010)]{wang2010}
+Qihua Wang and Ninghui Li.
+\newblock Satisfiability and resiliency in workflow authorization systems.
+\newblock \emph{ACM Transactions on Information and System Security},
+  13\penalty0 (4):\penalty0 40:1--40:35, 2010.
+\newblock \doi{10.1145/1880022.1880034}.
+
+\bibitem[Armando and Ponta(2014)]{armando2014}
+Alessandro Armando and Serena~Elisa Ponta.
+\newblock Model checking authorization requirements in business processes.
+\newblock \emph{Computers \& Security}, 40:\penalty0 1--22, 2014.
+\newblock \doi{10.1016/j.cose.2013.10.002}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2026{\natexlab{a}})]{nistoscal}
+{National Institute of Standards and Technology}.
+\newblock Open security controls assessment language ({OSCAL}): Models.
+\newblock
+  \url{https://csrc.nist.gov/projects/open-security-controls-assessment-language/models},
+  2026{\natexlab{a}}.
+\newblock Accessed 18 Dec 2026.
+
+\bibitem[Iorga and Nguyen(2025)]{iorga2025oscal}
+Michaela Iorga and Marilyn Nguyen.
+\newblock Charting the course for {NIST} {OSCAL}.
+\newblock NIST Cybersecurity White Paper (Initial Public Draft) CSWP 53 ipd,
+  National Institute of Standards and Technology, 2025.
+
+\bibitem[{OSCAL Compass community}(2026)]{trestle}
+{OSCAL Compass community}.
+\newblock compliance-trestle: an opinionated tooling platform for managing
+  compliance as code using {NIST} {OSCAL}.
+\newblock \url{https://github.com/oscal-compass/compliance-trestle}, 2026.
+\newblock Version 5.2.2.
+
+\bibitem[Lamport(2002)]{lamport2002}
+Leslie Lamport.
+\newblock \emph{Specifying Systems: The {TLA+} Language and Tools for Hardware
+  and Software Engineers}.
+\newblock Addison-Wesley, Boston, 2002.
+
+\bibitem[Yu et~al.(1999)Yu, Manolios, and Lamport]{yu1999}
+Yuan Yu, Panagiotis Manolios, and Leslie Lamport.
+\newblock Model checking {TLA+} specifications.
+\newblock In \emph{Correct Hardware Design and Verification Methods (CHARME
+  '99)}, volume 1703 of \emph{Lecture Notes in Computer Science}, pages 54--66.
+  Springer, 1999.
+\newblock \doi{10.1007/3-540-48153-2_6}.
+
+\bibitem[Jia and Harman(2011)]{jia2011}
+Yue Jia and Mark Harman.
+\newblock An analysis and survey of the development of mutation testing.
+\newblock \emph{IEEE Transactions on Software Engineering}, 37\penalty0
+  (5):\penalty0 649--678, 2011.
+\newblock \doi{10.1109/TSE.2010.62}.
+
+\bibitem[Alfaadhel et~al.(2023)Alfaadhel, Almomani, and Ahmed]{alfaadhel2023}
+Afnan Alfaadhel, Iman Almomani, and Mohanned Ahmed.
+\newblock Risk-based cybersecurity compliance assessment system ({RC2AS}).
+\newblock \emph{Applied Sciences}, 13\penalty0 (10):\penalty0 6145, 2023.
+\newblock \doi{10.3390/app13106145}.
+
+\bibitem[Kellogg et~al.(2020)Kellogg, Sch{\"a}f, Tasiran, and
+  Ernst]{kellogg2020}
+Martin Kellogg, Martin Sch{\"a}f, Serdar Tasiran, and Michael~D. Ernst.
+\newblock Continuous compliance.
+\newblock In \emph{Proceedings of the 35th IEEE/ACM International Conference on
+  Automated Software Engineering (ASE 2020)}, pages 511--523, 2020.
+\newblock \doi{10.1145/3324884.3416593}.
+
+\bibitem[Muth and Margraf(2026)]{muth2026}
+Lea Muth and Marian Margraf.
+\newblock Reverse engineering compliance: A dual-graph verification framework
+  for auditing legacy {IT} security concepts.
+\newblock arXiv preprint arXiv:2607.08292, 2026.
+
+\bibitem[Newcombe et~al.(2015)Newcombe, Rath, Zhang, Munteanu, Brooker, and
+  Deardeuff]{newcombe2015}
+Chris Newcombe, Tim Rath, Fan Zhang, Bogdan Munteanu, Marc Brooker, and Michael
+  Deardeuff.
+\newblock How {Amazon} web services uses formal methods.
+\newblock \emph{Communications of the ACM}, 58\penalty0 (4):\penalty0 66--73,
+  2015.
+\newblock \doi{10.1145/2699417}.
+
+\bibitem[Cirstea et~al.(2024)Cirstea, Kuppe, Loillier, and Merz]{cirstea2024}
+Horatiu Cirstea, Markus~A. Kuppe, Benjamin Loillier, and Stephan Merz.
+\newblock Validating traces of distributed programs against {TLA+}
+  specifications.
+\newblock In \emph{Software Engineering and Formal Methods (SEFM 2024)},
+  Lecture Notes in Computer Science, pages 126--143. Springer, 2024.
+\newblock \doi{10.1007/978-3-031-77382-2_8}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2026{\natexlab{b}})]{oscalcontent}
+{National Institute of Standards and Technology}.
+\newblock {OSCAL} content: {NIST} {SP} 800-53 rev. 5 catalog and {SP} 800-53b
+  baseline profiles ({JSON}).
+\newblock \url{https://github.com/usnistgov/oscal-content}, 2026{\natexlab{b}}.
+\newblock Catalog version 5.2.0, retrieved 18 Dec 2026.
+
+\end{thebibliography}

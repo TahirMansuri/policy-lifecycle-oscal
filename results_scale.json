@@ -1,0 +1,53 @@
+[
+ {
+  "assets": 1000,
+  "result_rows": 60000,
+  "build_seconds": 0.4,
+  "oscal_docs_validated": 200,
+  "sqlite_mb": 1.9,
+  "jsonl_mb": 11.3,
+  "Q1_sql_median_ms": 0.03,
+  "Q1_sql_p95_ms": 0.041,
+  "Q1_doc_median_ms": 90.8,
+  "Q2_sql_median_ms": 0.008,
+  "Q2_sql_p95_ms": 0.014,
+  "Q2_doc_median_ms": 71.8,
+  "Q3_sql_median_ms": 0.272,
+  "Q3_sql_p95_ms": 0.438,
+  "Q3_doc_median_ms": 87.2
+ },
+ {
+  "assets": 10000,
+  "result_rows": 600000,
+  "build_seconds": 4.3,
+  "oscal_docs_validated": 200,
+  "sqlite_mb": 18.5,
+  "jsonl_mb": 112.8,
+  "Q1_sql_median_ms": 0.117,
+  "Q1_sql_p95_ms": 0.129,
+  "Q1_doc_median_ms": 840.7,
+  "Q2_sql_median_ms": 0.008,
+  "Q2_sql_p95_ms": 0.009,
+  "Q2_doc_median_ms": 791.5,
+  "Q3_sql_median_ms": 0.269,
+  "Q3_sql_p95_ms": 0.309,
+  "Q3_doc_median_ms": 1048.4
+ },
+ {
+  "assets": 100000,
+  "result_rows": 6000000,
+  "build_seconds": 37.2,
+  "oscal_docs_validated": 200,
+  "sqlite_mb": 192.1,
+  "jsonl_mb": 1128.6,
+  "Q1_sql_median_ms": 0.998,
+  "Q1_sql_p95_ms": 1.015,
+  "Q1_doc_median_ms": 8713.5,
+  "Q2_sql_median_ms": 0.008,
+  "Q2_sql_p95_ms": 0.011,
+  "Q2_doc_median_ms": 9084.3,
+  "Q3_sql_median_ms": 0.501,
+  "Q3_sql_p95_ms": 0.591,
+  "Q3_doc_median_ms": 10502.0
+ }
+]

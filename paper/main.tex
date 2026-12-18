@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,
+        framerule=0.3pt,rulecolor=\color{gray},breaklines=true,mathescape=false}
+
+\title{Machine-Checked Policy Lifecycle Governance over OSCAL:\\
+A Verified Model, a Conforming Implementation, and an Evaluation on NIST SP~800-53}
+\author{Tahir Husen Najir Mansuri\\[2pt]
+\small S.T.E.S. \& Co-operative Education Society's Institute of Management Research and Development (IMRD),\\
+\small Shahada, Maharashtra, India\\
+\small \texttt{tahirmansuri086@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Organisations manage security and privacy policies through a review--approval--publication
+lifecycle, and they map those policies to control catalogues such as NIST SP~800-53.
+Two weaknesses are common in practice. The lifecycle rules (separation of duty,
+immutability of approved text, a complete audit trail) are enforced informally, and
+coverage of controls is tracked in periodically refreshed registers rather than read
+from the governed state. This paper addresses both. First, we specify the policy
+lifecycle in TLA$^+$, including versioning, separation of duty and audit completeness,
+and check four governance properties exhaustively with the TLC model checker on bounded
+configurations of up to 728{,}080 distinct states; no violation is found. Mutation
+analysis with five seeded design faults shows that every fault is detected, each by the
+property intended to guard against it, with counterexamples of at most six states.
+Second, we implement the lifecycle over NIST OSCAL artefacts. The implementation's
+reachable state graph coincides exactly with TLC's (same distinct states, transitions and
+depth) on four configurations of up to 285{,}928 states and 5.84 million transitions.
+Third, using the real SP~800-53 Rev.~5 catalogue and the SP~800-53B MODERATE baseline
+(287 controls), we simulate 90 synthetic organisations over four years. Coverage gaps
+that a lifecycle-aware query reports exactly are missed by periodic registers: a monthly
+register of published policies reaches an F1 of 0.844 (95\% CI 0.836--0.852), an annual
+one 0.136, and a register built from the latest documents (drafts included) recalls at
+most 52\% of gap-days even when refreshed monthly. Finally, on up to 100{,}000 assets and
+six million assessment findings, a lifecycle-aware index answers trace and gap queries in
+at most about one millisecond, against 8.7--10.5 seconds for scanning OSCAL
+assessment-results documents. The specification, code and data are released for
+replication.
+\end{abstract}
+
+\noindent\textbf{Keywords:} policy lifecycle; compliance; OSCAL; NIST SP 800-53;
+TLA$^+$; model checking; separation of duty; traceability
+
+\section{Introduction}\label{sec:intro}
+
+Most security and privacy programmes rest on written organisational policies. Control
+catalogues such as NIST SP~800-53 Rev.~5 begin every control family with a ``policy and
+procedures'' control that requires such policies to be developed, approved,
+disseminated, reviewed and updated~\cite{nist80053r5}, and baselines such as SP~800-53B
+select which controls an organisation must address~\cite{nist80053b}. Two practical
+questions follow. Is the lifecycle through which a policy passes actually governed, so
+that no text becomes effective without review and approval by people other than its
+author, approved text cannot change silently, and every transition is recorded? And at
+any moment, which required controls are addressed by an \emph{effective} policy, as
+opposed to a draft, a retired document or a promise in a planning spreadsheet?
+
+Research on governance, risk and compliance (GRC) has mostly treated these questions at
+the level of strategy and adoption~\cite{shahim2012,spanaki2016}. Work on business
+process compliance has built formal frameworks for checking process models against
+regulations~\cite{sadiq2007,elgammal2016,hashmi2018,ly2015,lopez2024}, and access-control
+research has studied separation of duty (SoD) in role-based and workflow settings in
+depth~\cite{ferraiolo1992,sandhu1996,ferraiolo2001,li2007,bertino1999,crampton2005,wang2010,armando2014}.
+On the engineering side, NIST's Open Security Controls Assessment Language (OSCAL) now
+gives machine-readable formats for catalogues, baselines, implementations and assessment
+results, with traceability from a control to its assessment~\cite{nistoscal,iorga2025oscal},
+and open-source tools manage these artefacts as code~\cite{trestle}. What is missing is a
+piece that joins them: a lifecycle for the policy artefacts themselves whose governance
+properties are machine-checked, an implementation that demonstrably follows that model,
+and a measurement of what is lost when coverage is tracked from registers instead of
+from the governed state.
+
+This paper supplies that piece. Its contributions are:
+\begin{enumerate}
+\item \textbf{A formal lifecycle model.} A TLA$^+$ specification~\cite{lamport2002} of a
+versioned policy passing through Draft, Review, Approval, Published and Retired states,
+with four properties: P1 approval before publication, P2 separation of duty, P3
+immutability of published text and P4 audit completeness. TLC~\cite{yu1999} checks them
+exhaustively on bounded configurations (up to 728{,}080 distinct states), and mutation
+analysis~\cite{jia2011} shows that each property catches the fault it targets
+(Section~\ref{sec:model}, Section~\ref{sec:e1}).
+\item \textbf{A conforming OSCAL implementation.} A lifecycle engine that stores policies
+as OSCAL component definitions. Its reachable state graph is shown to be identical to the
+model's on four configurations (Section~\ref{sec:impl}).
+\item \textbf{A quantitative evaluation on public data.} Using the real SP~800-53 Rev.~5
+catalogue and MODERATE baseline, we measure how much gap-detection quality periodic
+registers lose against the lifecycle-aware view, and how trace queries scale to
+100{,}000 assets (Sections~\ref{sec:e2} and~\ref{sec:e3}).
+\item \textbf{An open artefact} containing the specification, engine, experiment scripts
+and raw results.
+\end{enumerate}
+
+We do not claim that linking policies to controls is new: OSCAL already supports this
+linkage~\cite{nistoscal}. Nor do we claim that model-checking SoD is new: it has been
+done for business processes~\cite{armando2014}. The contribution is to combine a verified
+lifecycle for the policy artefacts with OSCAL traceability, and to quantify the benefit on
+a public baseline.
+
+The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related
+work. Section~\ref{sec:model} presents the model and Section~\ref{sec:impl} the
+implementation. Section~\ref{sec:setup} describes the experimental setup, and
+Sections~\ref{sec:e1}--\ref{sec:e3} report results. Section~\ref{sec:threats} discusses
+threats to validity, and Section~\ref{sec:concl} concludes.
+
+\section{Background and related work}\label{sec:related}
+
+\paragraph{GRC and policy management.} GRC research has framed integrated governance as
+a question of strategic alignment and maturity~\cite{shahim2012}, and has studied how GRC
+information systems are adopted and what value they deliver~\cite{spanaki2016}.
+Risk-weighted compliance scoring has been proposed for national control
+frameworks~\cite{alfaadhel2023}. These works motivate integrated tooling but do not specify
+or verify the lifecycle of policy artefacts.
+
+\paragraph{Business process compliance.} Sadiq et al.\ modelled control objectives and
+propagated them onto process models~\cite{sadiq2007}. Elgammal et al.\ formalised
+compliance patterns in temporal logic for design-time checking~\cite{elgammal2016}. Ly et
+al.\ defined functionalities that run-time compliance monitors should
+offer~\cite{ly2015}. Two surveys find that most approaches remain at the conceptual or
+prototype stage~\cite{hashmi2018,lopez2024}. Our object of study is different: it is the
+governance process of the policies themselves, not business processes checked against
+policies.
+
+\paragraph{Separation of duty and workflow authorisation.} SoD is central to role-based
+access control~\cite{ferraiolo1992,sandhu1996,ferraiolo2001}. Its enforcement through
+mutually exclusive roles has known complexity limits~\cite{li2007}. In workflows,
+authorisation constraints have been specified and enforced as logic
+programs~\cite{bertino1999}, through reference monitors~\cite{crampton2005}, and analysed
+for satisfiability and resiliency~\cite{wang2010}. Armando and Ponta model-check
+authorisation requirements, including SoD, in business processes~\cite{armando2014}. We
+reuse the SoD notion and add version-aware immutability, audit completeness and
+OSCAL-based traceability to it.
+
+\paragraph{OSCAL and compliance as code.} OSCAL defines a control layer (catalog,
+profile, mapping), an implementation layer (component definition, system security plan)
+and an assessment layer (assessment plan, assessment results, plan of action and
+milestones)~\cite{nistoscal,iorga2025oscal}. In this structure a policy can be described as
+a documentary component that implements controls. Compliance-trestle provides an object
+model and GitOps workflow for OSCAL artefacts~\cite{trestle}. Kellogg et al.\ verify
+source-code compliance controls on every commit~\cite{kellogg2020}. Muth and Margraf audit
+legacy security concepts against a reference graph and export OSCAL~\cite{muth2026}. None of
+these specifies and verifies the review--approval lifecycle of policy versions.
+
+\paragraph{Formal methods in practice.} TLA$^+$ and TLC have been used to find design
+errors in industrial systems~\cite{newcombe2015}. Trace validation relates
+implementations to TLA$^+$ specifications~\cite{cirstea2024}. Our conformance check is a
+lighter variant suited to a small, deterministic engine: we compare complete bounded
+state graphs rather than individual traces.
+
+\section{Formal model of the policy lifecycle}\label{sec:model}
+
+\subsection{State and actions}
+The specification \texttt{PolicyLifecycle} models one governed policy across versions.
+Figure~\ref{fig:lifecycle} shows the state machine. The variables are:
+\texttt{ver} (current version); \texttt{st} (state of that version); \texttt{author};
+\texttt{revs} and \texttt{apps} (assigned reviewers and approvers); \texttt{revOK} and
+\texttt{appOK} (those who have signed off); \texttt{revDone} (the last version whose review
+completed); \texttt{content} (an abstract edit counter standing for the text);
+\texttt{pub} (a function from version to its approved snapshot, or $-1$); and \texttt{log}
+(a sequence of $\langle$version, from-state, to-state$\rangle$ audit records). The
+constants are a set of \texttt{Users} and the bounds \texttt{MaxVer}, \texttt{MaxEdits} and
+\texttt{MaxLog}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/lifecycle.pdf}
+\caption{Policy lifecycle as specified in TLA$^+$. Dashed edges are rejections. A new
+version starts from the published text of the previous one.}
+\label{fig:lifecycle}
+\end{figure}
+
+The actions are \emph{Edit} (only in Draft); \emph{Submit}$(R,A)$, which chooses non-empty
+reviewer and approver sets from $\mathit{Users}\setminus\{\mathit{author}\}$;
+\emph{ReviewApprove}$(u)$ and \emph{ReviewReject}$(u)$; \emph{Approve}$(u)$ and
+\emph{ApproveReject}$(u)$; \emph{NewVersion}$(a)$, which starts version $\mathit{ver}+1$ in
+Draft with author $a$ and the previous published text; and \emph{Retire}. Every state
+change appends one audit record. The completing \emph{ReviewApprove} sets
+$\mathit{revDone}=\mathit{ver}$, and the completing \emph{Approve} stores
+$\mathit{pub}[\mathit{ver}]=\mathit{content}$.
+
+\subsection{Governance properties}
+\begin{description}
+\item[P1 Approval before publication.] If $\mathit{st}\in\{\textrm{Published},\textrm{Retired}\}$,
+then $\mathit{apps}\neq\emptyset$, $\mathit{appOK}=\mathit{apps}$,
+$\mathit{revs}\neq\emptyset$, $\mathit{revOK}=\mathit{revs}$ and
+$\mathit{revDone}=\mathit{ver}$. In words, the current version was fully reviewed and fully
+approved in this version, not in an earlier one.
+\item[P2 Separation of duty.] $\mathit{author}\notin\mathit{revs}\cup\mathit{apps}$.
+\item[P3 Immutability.] P3a: if the version is Published or Retired, then
+$\mathit{content}=\mathit{pub}[\mathit{ver}]$. P3b (an action property): no approved
+snapshot $\mathit{pub}[v]\neq-1$ is ever overwritten.
+\item[P4 Audit completeness.] The last audit record names the current version and
+state, and consecutive records chain (the to-state of one is the from-state of the
+next). Before the first transition the log is empty, the state is Draft and the version
+is 1.
+\end{description}
+
+\subsection{Seeded faults}
+To check that the properties have teeth, the specification takes a constant
+\texttt{MUTANT}. Values 1--5 enable realistic design faults:
+M1, the first reviewer sign-off publishes directly, skipping the remaining reviews and the
+approval stage; M2, the author may be assigned as reviewer or approver; M3, text can be
+edited while Published; M4, retirement is not written to the log; M5, a new version jumps
+straight to Approval and reuses the previous version's reviewers. The full specification
+is in the artefact; Listing~\ref{lst:props} shows the properties.
+
+\begin{lstlisting}[caption={Governance properties in TLA$^+$ (excerpt).},label={lst:props},float=t]
+P1_ApprovedBeforePublish == st \in {"Published","Retired"} =>
+    /\ apps # {} /\ appOK = apps /\ revs # {} /\ revOK = revs /\ revDone = ver
+P2_SeparationOfDuty == author \notin (revs \cup apps)
+P3_Immutable == st \in {"Published","Retired"} => content = pub[ver]
+P3_SnapshotStable == [][\A v \in 1..MaxVer : pub[v] # -1 => pub'[v] = pub[v]]_vars
+P4_AuditComplete == IF log = <<>> THEN st = "Draft" /\ ver = 1
+    ELSE /\ log[Len(log)][3] = st /\ log[Len(log)][1] = ver
+         /\ \A i \in 1..Len(log)-1 : log[i][3] = log[i+1][2]
+\end{lstlisting}
+
+\section{Implementation over OSCAL}\label{sec:impl}
+
+Figure~\ref{fig:arch} shows the architecture. The control layer is NIST's own OSCAL
+content: the SP~800-53 Rev.~5 catalogue (1{,}196 entries, of which 182 are marked
+withdrawn and 1{,}014 are active) and the SP~800-53B baseline profiles (149 controls LOW,
+287 MODERATE, 370 HIGH)~\cite{oscalcontent}. Each organisational policy is an OSCAL
+component of type \texttt{policy}, whose \texttt{implemented-requirements} list the
+controls it addresses. Its version and lifecycle state are recorded as namespaced
+properties. Documents were checked against the OSCAL schemas with
+compliance-trestle~\cite{trestle}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/arch.pdf}
+\caption{Architecture. The lifecycle engine implements the same transition relation as
+the TLA$^+$ specification. Only published, non-retired versions feed the traceability
+index.}
+\label{fig:arch}
+\end{figure}
+
+The lifecycle engine (Python, about 130 lines) implements a function
+$\mathit{successors}(s)$ that returns, for a state $s$, every enabled action with its next
+state. It mirrors the TLA$^+$ actions one to one. Every transition the engine performs is
+followed by a run-time check of P1--P4, so a fault that escaped design-time checking would
+stop the engine rather than corrupt the record.
+
+\paragraph{Conformance check.} For a bounded configuration we explore the engine's state
+graph breadth-first from all initial states, applying the same state constraint as TLC
+($|\mathit{log}|\le\mathit{MaxLog}$). We then compare the number of distinct states,
+generated transitions and the search depth with TLC's report. Agreement on all three is
+strong evidence (though not proof) that the two transition relations coincide on that
+bound. Because the engine is deterministic given an action label and its parameters, this
+whole-graph comparison is simpler than trace validation~\cite{cirstea2024}.
+
+\paragraph{Traceability index.} The index holds, for each published and non-retired
+policy version, its control mappings, together with assessment findings per asset and
+control. It answers three queries: Q1 (control trace: which effective policies address
+control $c$, and what share of assessed assets satisfy it), Q2 (policy effectiveness: the
+pass rate over all findings for the controls a policy addresses) and Q3 (coverage-gap
+report: for every baseline control, whether an effective policy addresses it and its pass
+rate). Q1 reads an index on (control, pass). Q2 and Q3 read a per-control aggregate that
+is computed when findings are loaded.
+
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Research questions.}
+RQ1: Do the governance properties hold on the model, and do they detect realistic design
+faults? RQ2: Does the implementation conform to the model? RQ3: How much gap-detection
+quality do periodic registers lose compared with the lifecycle-aware view? RQ4: How do
+trace queries scale with the number of assets?
+
+\paragraph{Environment.} All experiments ran on one virtual machine with two cores of an
+Intel Xeon at 2.10\,GHz and 7\,GB of memory, using OpenJDK 21, TLC (build 2026.12.16, rev.\
+7c00e6c, two workers), Python 3.13.18, SQLite 3.53.1 and compliance-trestle 5.2.2.
+
+\paragraph{E1 (RQ1, RQ2).} TLC was run on five configurations with $|\mathit{Users}|\in\{3,4\}$,
+$\mathit{MaxVer}\in\{2,3\}$, $\mathit{MaxEdits}=1$ and $\mathit{MaxLog}\in\{8,12,14\}$, checking
+all properties. Each mutant was then checked on the configuration (3 users, 2 versions,
+log 12), first against all properties together and then against each property separately,
+which gives a detection matrix. The conformance check of Section~\ref{sec:impl} was run on
+the four configurations with at most 3 versions and 4 users.
+
+\paragraph{E2 (RQ3): coverage gaps over time.} We generate synthetic organisations whose
+required controls are the real MODERATE baseline (287 controls). Each organisation starts
+with 40 policies; each baseline control is assigned to a policy (and, with probability
+0.15, to a second one). Every policy's lifecycle is driven \emph{through the engine}: each
+review cycle picks two reviewers and one approver distinct from the author. Each review
+takes 1--7 days and is rejected with probability 0.10, and each approval takes 1--10 days
+and is rejected with probability 0.08. A rejection adds 3--10 days of rework. Policies are
+revised roughly annually (every 335--395 days). In 30\% of revisions one control is dropped
+from the new text and promised to another policy's next version. Policies are retired at a
+rate of 0.10 per policy-year, and a replacement is drafted after a re-homing delay of
+15--90 days. A churn factor of 0.5, 1 or 2 scales the retirement rate (and, capped at 1,
+the remapping rate). We simulate 1{,}460 days, discard the first 365 as warm-up, and use 30
+seeds per churn level, giving 90 organisations.
+
+The ground truth on day $t$ is the set of baseline controls addressed by no published,
+non-retired policy version. The lifecycle-aware query reads exactly this state, so its
+precision and recall are 1 by construction. What we measure is how far two common
+register practices fall from it. The \emph{published register} is a snapshot of the
+effective mappings, refreshed every 30, 90, 180 or 365 days. The \emph{document register}
+is a snapshot of what the latest policy documents say, including drafts and pending
+re-homings, refreshed at the same intervals. For each we compute precision, recall and F1
+over all (day, control) pairs, pooled across seeds, with 95\% bootstrap confidence intervals
+from 2{,}000 resamples of seeds. The parameter values above are assumptions, not
+measurements of any real organisation. Varying churn by a factor of four tests how
+sensitive the conclusions are to them.
+
+\paragraph{E3 (RQ4): scalability.} For 1{,}000, 10{,}000 and 100{,}000 assets, each asset is
+assessed on 60 randomly chosen MODERATE controls (pass probability 0.85), giving up to six
+million findings. The findings are stored twice: in the index (SQLite with B-tree indexes
+and the per-control aggregate) and as one OSCAL assessment-results document per asset (a
+JSON-lines file of up to 1.13\,GB). A random sample of 200 documents per size was validated
+with compliance-trestle. Queries Q1--Q3 run 30 times on the index and 3--5 times on the
+document scan. We report median latency and assert that both stores return identical
+answers.
+
+\section{Results: verification and conformance (RQ1, RQ2)}\label{sec:e1}
+
+Table~\ref{tab:tlc} lists the model-checking runs. All properties hold on every
+configuration. The largest space, 728{,}080 distinct states and 14.7 million generated
+states at search depth 20, was explored in 45\,s.
+
+\begin{table}[t]
+\centering\small
+\caption{Exhaustive model checking of the correct design (MUTANT\,=\,0). All of TypeOK,
+P1--P4 and P3b hold in every row.}
+\label{tab:tlc}
+\begin{tabular}{rrrrrrr}
+\toprule
+Users & MaxVer & MaxLog & Distinct states & Generated states & Depth & Time (s)\\
+\midrule
+3 & 2 & 8  & 5{,}334   & 26{,}595     & 12 & 1.5\\
+3 & 2 & 12 & 25{,}728  & 127{,}347    & 16 & 2.6\\
+3 & 3 & 12 & 28{,}920  & 145{,}614    & 16 & 2.7\\
+4 & 2 & 12 & 285{,}928 & 5{,}844{,}284  & 18 & 17.5\\
+4 & 3 & 14 & 728{,}080 & 14{,}706{,}416 & 20 & 45.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mut} is the detection matrix. Each of the five seeded faults is caught,
+and each is caught by the property written to guard against it. M5 (re-versioning that
+skips review) is caught twice. P1 catches it because $\mathit{revDone}$ still names the
+previous version (counterexample of 6 states). P2 also catches it because the new author
+may be one of the reused reviewers (5 states). Apart from this double detection, no property fires on a
+mutant it was not written for. All counterexamples have at most six states and were found in
+under one second.
+
+\begin{table}[t]
+\centering\small
+\caption{Mutation analysis (3 users, 2 versions, log bound 12). Each cell gives the length
+of TLC's counterexample in states, or ``--'' when the property holds on the mutant.}
+\label{tab:mut}
+\begin{tabular}{llcccc}
+\toprule
+& Seeded fault & P1 & P2 & P3 & P4\\
+\midrule
+M1 & first review sign-off publishes   & \textbf{4} & -- & -- & --\\
+M2 & author may review or approve        & -- & \textbf{2} & -- & --\\
+M3 & edit allowed while Published       & -- & -- & \textbf{5} & --\\
+M4 & retirement not logged              & -- & -- & -- & \textbf{5}\\
+M5 & new version skips review           & \textbf{6} & \textbf{5} & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conformance.} On all four configurations compared, the engine's state graph
+matches TLC's exactly: 5{,}334, 25{,}728, 28{,}920 and 285{,}928 distinct states;
+26{,}595, 127{,}347, 145{,}614 and 5{,}844{,}284 transitions; and depths 12, 16, 16 and 18.
+Re-checking P1--P4 on every reachable engine state found no violation. An earlier version
+of the comparison disagreed (7{,}497 versus 5{,}334 states). The cause was that the engine
+stored states lying outside the bound, which TLC does not. This shows that the check is
+sensitive to small semantic differences.
+
+\section{Results: coverage gaps (RQ3)}\label{sec:e2}
+
+At nominal churn an organisation of about 52 policies (40 at the start plus replacements)
+had 89.4 gap episodes on average over the three measured years. Each lasted 86.8 days on
+average, and uncovered controls made up 2.7\% of all (day, control) pairs. At half and
+double churn the share was 1.3\% and 4.2\%. These gaps are real in the model: in each one a
+required control had no effective policy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/gaps_f1.pdf}
+\caption{Gap-detection F1 of periodic registers against the ground truth (90
+organisations, MODERATE baseline). Bands are 95\% bootstrap confidence intervals over
+seeds. The lifecycle-aware query is exact (dashed line).}
+\label{fig:gaps}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Precision (P), recall (R) and F1 of periodic registers at nominal churn
+(pooled over 30 organisations; 95\% CI for F1 in brackets).}
+\label{tab:gaps}
+\begin{tabular}{lrcccc}
+\toprule
+Register & Interval & P & R & F1 & 95\% CI\\
+\midrule
+\multirow{4}{*}{Published} & 30 d  & 0.847 & 0.841 & 0.844 & [0.836, 0.852]\\
+                           & 90 d  & 0.575 & 0.566 & 0.570 & [0.543, 0.599]\\
+                           & 180 d & 0.399 & 0.372 & 0.385 & [0.362, 0.410]\\
+                           & 365 d & 0.145 & 0.127 & 0.136 & [0.123, 0.148]\\
+\midrule
+\multirow{4}{*}{Document}  & 30 d  & 0.940 & 0.406 & 0.567 & [0.531, 0.599]\\
+                           & 90 d  & 0.523 & 0.224 & 0.314 & [0.282, 0.343]\\
+                           & 180 d & 0.267 & 0.111 & 0.157 & [0.130, 0.180]\\
+                           & 365 d & 0.120 & 0.044 & 0.065 & [0.046, 0.084]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:gaps} and Table~\ref{tab:gaps} show three findings. First, refresh interval
+dominates. A published register loses about a third of its F1 when it goes from monthly to
+quarterly refresh (0.844 to 0.570), and an annual register, a common review rhythm, finds
+only 12.7\% of gap-days. Second, registers built from documents are worse than registers
+built from published state even at the same interval. Their precision is high (0.940
+monthly), but they report a control as covered as soon as a draft or a promise mentions it,
+so their recall stays at or below 0.41 at nominal churn and 0.52 at double churn. Third,
+the ranking is stable across a four-fold range of churn (Figure~\ref{fig:gaps}). The
+lifecycle-aware view avoids both errors because it reads only published, non-retired
+versions at query time.
+
+\section{Results: scalability (RQ4)}\label{sec:e3}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/scale.pdf}
+\caption{Median query latency (log--log). Both stores return identical answers.}
+\label{fig:scale}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Storage and median query latency. ``Index'' is the lifecycle-aware index;
+``Scan'' reads OSCAL assessment-results documents.}
+\label{tab:scale}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Size (MB)} & \multicolumn{2}{c}{Q1 (ms)} & \multicolumn{1}{c}{Q2 (ms)} & \multicolumn{2}{c}{Q3 (ms)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-7}\cmidrule(lr){8-9}
+Assets & Findings & Index & Docs & Index & Scan & Index / Scan & Index & Scan\\
+\midrule
+1{,}000   & 60{,}000    & 1.9   & 11.3    & 0.030 & 90.8    & 0.008 / 71.8   & 0.27 & 87.2\\
+10{,}000  & 600{,}000   & 18.5  & 112.8   & 0.117 & 840.7   & 0.008 / 791.5  & 0.27 & 1{,}048\\
+100{,}000 & 6{,}000{,}000 & 192.1 & 1{,}128.6 & 0.998 & 8{,}713.5 & 0.008 / 9{,}084.3 & 0.50 & 10{,}502\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scale} and Figure~\ref{fig:scale} show that scanning OSCAL documents grows
+linearly with the number of assets and reaches 8.7--10.5\,s at 100{,}000 assets. The index
+answers Q1 in under 1\,ms and Q3 in 0.5\,ms. Q2 and Q3 read the per-control aggregate, so
+their cost is nearly independent of the number of assets. The price is paid at load time:
+building the index for six million findings took 37\,s in total, including writing the
+documents. The index also needs about one sixth of the space of the JSON documents. The
+documents remain the record of exchange; the index is a derived view and can be rebuilt
+from them.
+
+\section{Discussion and threats to validity}\label{sec:threats}
+
+\paragraph{Internal validity.} Model checking is exhaustive only within its bounds. We rely
+on the small-scope observation that design faults of the kind seeded here show up in small
+configurations; every counterexample in Table~\ref{tab:mut} has at most six states.
+Matching state, transition and depth counts make it very likely that the engine and the
+specification coincide on the checked bounds, but this is not a refinement proof. The live
+query in E2 is exact by construction. E2 therefore does not compare two detectors; it
+measures the error of register practices against the governed state.
+
+\paragraph{Construct and external validity.} The organisations in E2 and the asset findings
+in E3 are synthetic. Their structure (baseline, catalogue, OSCAL shapes) is real, but
+review times, rejection rates, churn and pass rates are assumptions. We report a four-fold
+churn sensitivity and release the generator so that others can substitute measured values.
+The model covers a single policy. Interactions between policies, such as two policies
+claiming the same control with conflicting text, are outside its scope. E3 was measured on
+one small machine with SQLite. Absolute times will differ elsewhere, but the
+linear-versus-constant contrast should not.
+
+\paragraph{Practical implications.} Three things are cheap to adopt: the four properties
+as run-time guards in any policy tool; the published-only rule for coverage reporting; and
+OSCAL component definitions carrying version and lifecycle state. Organisations that keep a
+register should at least build it from published state and refresh it monthly. Annual
+registers missed about 87\% of gap-days in our simulations.
+
+\section{Conclusion and future work}\label{sec:concl}
+
+We specified the lifecycle of governed policies in TLA$^+$, verified four governance
+properties exhaustively on bounded models, and showed by mutation analysis that each
+property detects the fault it targets. We implemented the lifecycle over NIST OSCAL and
+showed that its state graph matches the specification exactly on four configurations. On
+the real SP~800-53 Rev.~5 MODERATE baseline, lifecycle-aware traceability reported
+coverage gaps that periodic registers largely missed, and it answered trace queries in
+about a millisecond at 100{,}000 assets. Future work will extend the model to several
+interacting policies and to delegation, check liveness under fairness assumptions,
+replace the synthetic parameters with measured ones from public audit reports, and
+validate traces of a deployed system against the specification.
+
+\section*{Declarations}
+\paragraph{Funding.} No funding was received for this work.
+\paragraph{Competing interests.} The author is also employed as a systems engineer at a
+private software company. This work was carried out independently; it uses only public
+data and open-source software and received no support, data or code from that employer.
+The author declares no other competing interests.
+\paragraph{Ethics approval and consent.} Not applicable.
+\paragraph{Data, materials and code availability.} The TLA$^+$ specification, the
+lifecycle engine, the experiment and analysis scripts, the raw result files and the
+figure sources are available at [REPOSITORY URL / Zenodo DOI, to be added before
+submission]. The NIST OSCAL content is public~\cite{oscalcontent}.
+\paragraph{Use of AI tools.} The study design, the TLA$^+$ specification, the code, the
+experiments, the figures and the draft text were developed with substantial assistance
+from an AI system (Claude, Anthropic), working under the author's direction. The author
+reviewed the specification and code, re-ran all experiments to confirm the reported
+results, checked every reference, and takes full responsibility for the content.
+\paragraph{Author contribution.} The author conceived and directed the study, reviewed and
+re-ran all models and experiments, and prepared the manuscript (see Use of AI tools).
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

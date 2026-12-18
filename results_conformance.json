@@ -1,0 +1,50 @@
+[
+ {
+  "config": "base_u3_v2_l8",
+  "tlc_distinct": 5334,
+  "tlc_generated": 26595,
+  "tlc_depth": 12,
+  "py_distinct": 5334,
+  "py_generated": 26595,
+  "py_depth": 12,
+  "py_invariant_violations": 0,
+  "match": true,
+  "py_seconds": 0.15
+ },
+ {
+  "config": "base_u3_v2_l12",
+  "tlc_distinct": 25728,
+  "tlc_generated": 127347,
+  "tlc_depth": 16,
+  "py_distinct": 25728,
+  "py_generated": 127347,
+  "py_depth": 16,
+  "py_invariant_violations": 0,
+  "match": true,
+  "py_seconds": 0.74
+ },
+ {
+  "config": "base_u3_v3_l12",
+  "tlc_distinct": 28920,
+  "tlc_generated": 145614,
+  "tlc_depth": 16,
+  "py_distinct": 28920,
+  "py_generated": 145614,
+  "py_depth": 16,
+  "py_invariant_violations": 0,
+  "match": true,
+  "py_seconds": 0.84
+ },
+ {
+  "config": "base_u4_v2_l12",
+  "tlc_distinct": 285928,
+  "tlc_generated": 5844284,
+  "tlc_depth": 18,
+  "py_distinct": 285928,
+  "py_generated": 5844284,
+  "py_depth": 18,
+  "py_invariant_violations": 0,
+  "match": true,
+  "py_seconds": 29.2
+ }
+]
