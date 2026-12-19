@@ -9,7 +9,7 @@
   "py_depth": 12,
   "py_invariant_violations": 0,
   "match": true,
-  "py_seconds": 0.15
+  "py_seconds": 0.16
  },
  {
   "config": "base_u3_v2_l12",
@@ -45,6 +45,6 @@
   "py_depth": 18,
   "py_invariant_violations": 0,
   "match": true,
-  "py_seconds": 29.2
+  "py_seconds": 30.04
  }
 ]

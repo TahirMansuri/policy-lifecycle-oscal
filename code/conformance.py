@@ -22,6 +22,9 @@ def explore(b: Bounds):
             continue
         for _, t in successors(s, b):
             edges += 1
+            # P4b: the audit log is append-only on every transition
+            if t.log[:len(s.log)] != s.log:
+                viol += 1
             # TLC does not store successors that violate the state constraint
             if t not in seen and within_bounds(t, b):
                 seen.add(t); depth[t] = depth[s] + 1; q.append(t)

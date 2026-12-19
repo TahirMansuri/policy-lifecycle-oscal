@@ -248,7 +248,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 1.45
+   "seconds": 1.3
   },
   {
    "tag": "base_u3_v2_l12",
@@ -263,7 +263,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.56
+   "seconds": 2.26
   },
   {
    "tag": "base_u3_v3_l12",
@@ -278,7 +278,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.73
+   "seconds": 2.72
   },
   {
    "tag": "base_u4_v2_l12",
@@ -293,7 +293,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 17.46
+   "seconds": 19.46
   },
   {
    "tag": "base_u4_v3_l14",
@@ -308,7 +308,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 45.25
+   "seconds": 45.73
   },
   {
    "tag": "mut1",
@@ -317,13 +317,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 1,
-   "generated": 188,
-   "distinct": 162,
+   "generated": 246,
+   "distinct": 196,
    "depth": 4,
    "ok": false,
    "violated": "P1_ApprovedBeforePublish",
    "trace_len": 4,
-   "seconds": 0.83
+   "seconds": 0.8
   },
   {
    "tag": "mut2",
@@ -347,13 +347,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 3,
-   "generated": 759,
-   "distinct": 361,
+   "generated": 639,
+   "distinct": 329,
    "depth": 5,
    "ok": false,
    "violated": "P3_Immutable",
    "trace_len": 5,
-   "seconds": 0.87
+   "seconds": 0.78
   },
   {
    "tag": "mut4",
@@ -362,13 +362,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 4,
-   "generated": 850,
-   "distinct": 383,
+   "generated": 719,
+   "distinct": 337,
    "depth": 5,
    "ok": false,
    "violated": "P4_AuditComplete",
    "trace_len": 5,
-   "seconds": 0.94
+   "seconds": 0.8
   },
   {
    "tag": "mut5",
@@ -377,13 +377,28 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 5,
-   "generated": 864,
-   "distinct": 380,
+   "generated": 649,
+   "distinct": 315,
    "depth": 5,
    "ok": false,
    "violated": "P2_SeparationOfDuty",
    "trace_len": 5,
-   "seconds": 0.88
+   "seconds": 0.78
+  },
+  {
+   "tag": "mut6",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 164,
+   "distinct": 152,
+   "depth": 4,
+   "ok": false,
+   "violated": "action-property",
+   "trace_len": 4,
+   "seconds": 0.78
   }
  ],
  "tlc_matrix": [
@@ -394,13 +409,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 1,
-   "generated": 174,
-   "distinct": 144,
+   "generated": 224,
+   "distinct": 185,
    "depth": 4,
    "ok": false,
    "violated": "P1_ApprovedBeforePublish",
    "trace_len": 4,
-   "seconds": 0.84,
+   "seconds": 0.83,
    "prop": "P1"
   },
   {
@@ -416,7 +431,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.94,
+   "seconds": 2.54,
    "prop": "P2"
   },
   {
@@ -432,7 +447,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 3.16,
+   "seconds": 2.65,
    "prop": "P3"
   },
   {
@@ -448,8 +463,40 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.94,
+   "seconds": 2.71,
    "prop": "P4"
+  },
+  {
+   "tag": "mx1_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 1,
+   "generated": 242724,
+   "distinct": 53736,
+   "depth": 17,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.46,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx1_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 1,
+   "generated": 242724,
+   "distinct": 53736,
+   "depth": 17,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.67,
+   "prop": "P4b"
   },
   {
    "tag": "mx2_P1",
@@ -464,7 +511,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 9.9,
+   "seconds": 9.12,
    "prop": "P1"
   },
   {
@@ -480,7 +527,7 @@
    "ok": false,
    "violated": "P2_SeparationOfDuty",
    "trace_len": 2,
-   "seconds": 0.77,
+   "seconds": 0.7,
    "prop": "P2"
   },
   {
@@ -496,7 +543,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 11.02,
+   "seconds": 10.57,
    "prop": "P3"
   },
   {
@@ -512,8 +559,40 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 11.67,
+   "seconds": 11.98,
    "prop": "P4"
+  },
+  {
+   "tag": "mx2_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 2,
+   "generated": 4377333,
+   "distinct": 214446,
+   "depth": 18,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 10.95,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx2_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 2,
+   "generated": 4377333,
+   "distinct": 214446,
+   "depth": 18,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 10.3,
+   "prop": "P4b"
   },
   {
    "tag": "mx3_P1",
@@ -528,7 +607,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.18,
+   "seconds": 2.09,
    "prop": "P1"
   },
   {
@@ -544,7 +623,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.47,
+   "seconds": 1.97,
    "prop": "P2"
   },
   {
@@ -554,13 +633,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 3,
-   "generated": 762,
-   "distinct": 349,
+   "generated": 693,
+   "distinct": 325,
    "depth": 5,
    "ok": false,
    "violated": "P3_Immutable",
    "trace_len": 5,
-   "seconds": 1.02,
+   "seconds": 0.78,
    "prop": "P3"
   },
   {
@@ -576,8 +655,40 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.31,
+   "seconds": 2.09,
    "prop": "P4"
+  },
+  {
+   "tag": "mx3_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 3,
+   "generated": 130803,
+   "distinct": 27267,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.03,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx3_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 3,
+   "generated": 130803,
+   "distinct": 27267,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 1.97,
+   "prop": "P4b"
   },
   {
    "tag": "mx4_P1",
@@ -592,7 +703,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.13,
+   "seconds": 2.26,
    "prop": "P1"
   },
   {
@@ -608,7 +719,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.48,
+   "seconds": 2.09,
    "prop": "P2"
   },
   {
@@ -624,7 +735,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.36,
+   "seconds": 2.15,
    "prop": "P3"
   },
   {
@@ -634,14 +745,46 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 4,
-   "generated": 823,
-   "distinct": 369,
+   "generated": 781,
+   "distinct": 367,
    "depth": 5,
    "ok": false,
    "violated": "P4_AuditComplete",
    "trace_len": 5,
-   "seconds": 0.88,
+   "seconds": 0.84,
    "prop": "P4"
+  },
+  {
+   "tag": "mx4_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 4,
+   "generated": 693,
+   "distinct": 325,
+   "depth": 5,
+   "ok": false,
+   "violated": "P4_AuditComplete",
+   "trace_len": 5,
+   "seconds": 0.81,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx4_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 4,
+   "generated": 127347,
+   "distinct": 26484,
+   "depth": 17,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.3,
+   "prop": "P4b"
   },
   {
    "tag": "mx5_P1",
@@ -650,13 +793,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 5,
-   "generated": 1809,
-   "distinct": 676,
+   "generated": 1622,
+   "distinct": 607,
    "depth": 6,
    "ok": false,
    "violated": "P1_ApprovedBeforePublish",
    "trace_len": 6,
-   "seconds": 0.97,
+   "seconds": 0.8,
    "prop": "P1"
   },
   {
@@ -666,13 +809,13 @@
    "maxedits": 1,
    "maxlog": 12,
    "mutant": 5,
-   "generated": 623,
-   "distinct": 326,
+   "generated": 671,
+   "distinct": 327,
    "depth": 5,
    "ok": false,
    "violated": "P2_SeparationOfDuty",
    "trace_len": 5,
-   "seconds": 0.87,
+   "seconds": 0.8,
    "prop": "P2"
   },
   {
@@ -688,7 +831,7 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.37,
+   "seconds": 2.33,
    "prop": "P3"
   },
   {
@@ -704,8 +847,136 @@
    "ok": true,
    "violated": null,
    "trace_len": 0,
-   "seconds": 2.33,
+   "seconds": 2.1,
    "prop": "P4"
+  },
+  {
+   "tag": "mx5_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 5,
+   "generated": 153231,
+   "distinct": 31218,
+   "depth": 17,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.17,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx5_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 5,
+   "generated": 153231,
+   "distinct": 31218,
+   "depth": 17,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.17,
+   "prop": "P4b"
+  },
+  {
+   "tag": "mx6_P1",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 201039,
+   "distinct": 28563,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 1.97,
+   "prop": "P1"
+  },
+  {
+   "tag": "mx6_P2",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 201039,
+   "distinct": 28563,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.18,
+   "prop": "P2"
+  },
+  {
+   "tag": "mx6_P3",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 201039,
+   "distinct": 28563,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.33,
+   "prop": "P3"
+  },
+  {
+   "tag": "mx6_P4",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 162,
+   "distinct": 150,
+   "depth": 4,
+   "ok": false,
+   "violated": "action-property",
+   "trace_len": 4,
+   "seconds": 0.79,
+   "prop": "P4"
+  },
+  {
+   "tag": "mx6_P4a",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 201039,
+   "distinct": 28563,
+   "depth": 16,
+   "ok": true,
+   "violated": null,
+   "trace_len": 0,
+   "seconds": 2.52,
+   "prop": "P4a"
+  },
+  {
+   "tag": "mx6_P4b",
+   "users": 3,
+   "maxver": 2,
+   "maxedits": 1,
+   "maxlog": 12,
+   "mutant": 6,
+   "generated": 166,
+   "distinct": 154,
+   "depth": 4,
+   "ok": false,
+   "violated": "action-property",
+   "trace_len": 4,
+   "seconds": 0.75,
+   "prop": "P4b"
   }
  ],
  "conformance": [
@@ -719,7 +990,7 @@
    "py_depth": 12,
    "py_invariant_violations": 0,
    "match": true,
-   "py_seconds": 0.15
+   "py_seconds": 0.16
   },
   {
    "config": "base_u3_v2_l12",
@@ -755,7 +1026,7 @@
    "py_depth": 18,
    "py_invariant_violations": 0,
    "match": true,
-   "py_seconds": 29.2
+   "py_seconds": 30.04
   }
  ],
  "scale": [

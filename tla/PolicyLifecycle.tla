@@ -112,7 +112,19 @@ Retire ==
     \* Mutant 4: retirement is not written to the audit log.
     /\ IF MUTANT = 4 THEN UNCHANGED log ELSE Logged(ver, "Published", "Retired")
 
+\* Mutant 6 (proposed by the author): audit-history tampering. A past
+\* rejected review (Draft->Review followed by Review->Draft) is silently
+\* removed from the log; every other variable is untouched.
+TamperLog ==
+    /\ MUTANT = 6
+    /\ \E i \in 1..(Len(log) - 1) :
+          /\ log[i][2] = "Draft" /\ log[i][3] = "Review"
+          /\ log[i+1][2] = "Review" /\ log[i+1][3] = "Draft"
+          /\ log' = SubSeq(log, 1, i - 1) \o SubSeq(log, i + 2, Len(log))
+    /\ UNCHANGED <<ver, st, author, revs, apps, revOK, appOK, revDone, content, pub>>
+
 Next ==
+    \/ TamperLog
     \/ Edit
     \/ \E R \in NonEmptySubsets(Eligible), A \in NonEmptySubsets(Eligible) : Submit(R, A)
     \/ \E u \in Users : ReviewApprove(u) \/ ReviewReject(u)
@@ -151,5 +163,10 @@ P4_AuditComplete ==
     ELSE /\ log[Len(log)][3] = st
          /\ log[Len(log)][1] = ver
          /\ \A i \in 1..Len(log)-1 : log[i][3] = log[i+1][2]
+
+(* P4b (action property): the audit log is append-only - every step     *)
+(* either leaves it unchanged or extends it; earlier records never change. *)
+P4_AppendOnly ==
+    [][Len(log') >= Len(log) /\ SubSeq(log', 1, Len(log)) = log]_vars
 
 =============================================================================
