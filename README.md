@@ -2,6 +2,8 @@
 
 Reproduces every number and figure in the paper.
 
+Archived version: https://doi.org/10.5281/zenodo.25395518 · Repository: https://github.com/TahirMansuri/policy-lifecycle-oscal
+
 ## Contents
 - `tla/PolicyLifecycle.tla`: TLA+ specification (MUTANT = 0 is the correct design; 1-5 are the seeded faults)
 - `tla/run_tlc.py`: runs TLC on all configurations and the mutation matrix, writing `results_tlc.json`
